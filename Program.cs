@@ -12,14 +12,100 @@ namespace gitPull
         private const string chec = "checkout develop";
         private const string pull = "pull";
         private const string configFileName = "config.txt";
+        List<string> directories;
+        string configPath;
+
+
 
         [STAThread]
-        private static void Main(string[] args) => getPath();
-
-        private static void getPath()
+        private static void Main(string[] args)
         {
-            List<string> directories = new List<string>();
-            string configPath = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), configFileName);
+            Program program = new Program();
+            program.Start();
+        }
+
+        private void Start()
+        {
+            directories = new List<string>();
+            configPath = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), configFileName);
+
+
+            SelectFunc();
+            Console.WriteLine("按任意键继续...");
+            Console.ReadKey();
+        }
+
+        private void DefFunc()
+        {
+            ReadConfig(directories, configPath);
+            // 如果配置文件不存在或没有有效路径，使用文件夹选择对话框
+            if (directories.Count == 0)
+            {
+                AddDefPath(directories, configPath);
+            }
+            GitFuncc(directories);
+        }
+
+        private void GitFuncc(List<string> directories)
+        {
+            // 处理所有目录
+            if (directories.Count > 0)
+            {
+                foreach (string directory in directories)
+                {
+                    Console.WriteLine($"处理目录: {directory}");
+                    Console.WriteLine("");
+
+                    // 获取子目录并执行Git命令
+                    string[] subDirectories = Directory.GetDirectories(directory);
+                    foreach (string subDirectory in subDirectories)
+                    {
+                        Console.WriteLine(subDirectory);
+                        ExecuteGitCommand(subDirectory, def);
+                        ExecuteGitCommand(subDirectory, chec);
+                        ExecuteGitCommand(subDirectory, pull);
+                    }
+
+                    Console.WriteLine("");
+                }
+            }
+            else
+            {
+                Console.WriteLine("未选择有效目录");
+            }
+        }
+
+        void SelectFunc()
+        {
+            Console.WriteLine("--------选择执行选项:------");
+            Console.WriteLine("{R键 执行读取配置文件，A键 执行添加路径，Enter 默认执行}");
+            ConsoleKeyInfo input = Console.ReadKey();
+            Console.WriteLine(); // 换行
+
+
+
+            switch (input.Key)
+            {
+                case ConsoleKey.A:
+                    // 添加路径
+                    AddDefPath(directories, configPath);
+                    DefFunc();
+                    break;
+                case ConsoleKey.R:
+                case ConsoleKey.Enter:
+                    // 默认执行，不进行任何特殊操作
+                    Console.WriteLine("执行默认操作");
+                    DefFunc();
+                    break;
+
+                default:
+                    Console.WriteLine("无效输入，执行默认操作");
+                    break;
+            }
+        }
+
+        private void ReadConfig(List<string> directories, string configPath)
+        {
 
             // 尝试从配置文件读取路径列表
             if (File.Exists(configPath))
@@ -46,61 +132,31 @@ namespace gitPull
                     Console.WriteLine($"读取配置文件时出错: {ex.Message}");
                 }
             }
-
-            // 如果配置文件不存在或没有有效路径，使用文件夹选择对话框
-            if (directories.Count == 0)
-            {
-                FolderBrowserDialog folderBrowser = new FolderBrowserDialog();
-                folderBrowser.Description = "请选择要处理的目录";
-                if (folderBrowser.ShowDialog() == DialogResult.OK)
-                {
-                    Console.WriteLine("选择的目录: " + folderBrowser.SelectedPath);
-                    directories.Add(folderBrowser.SelectedPath);
-
-                    // 将选择的路径保存到配置文件
-                    try
-                    {
-                        File.WriteAllLines(configPath, directories);
-                        Console.WriteLine("路径已保存到配置文件");
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine($"保存配置文件时出错: {ex.Message}");
-                    }
-                }
-            }
-
-            // 处理所有目录
-            if (directories.Count > 0)
-            {
-                foreach (string directory in directories)
-                {
-                    Console.WriteLine($"处理目录: {directory}");
-                    Console.WriteLine("");
-
-                    // 获取子目录并执行Git命令
-                    string[] subDirectories = Directory.GetDirectories(directory);
-                    foreach (string subDirectory in subDirectories)
-                    {
-                        Console.WriteLine(subDirectory);
-                        ExecuteGitCommand(subDirectory, def);
-                        ExecuteGitCommand(subDirectory, chec);
-                        ExecuteGitCommand(subDirectory, pull);
-                    }
-
-                    Console.WriteLine("");
-                }
-            }
-            else
-            {
-                Console.WriteLine("未选择有效目录");
-            }
-
-            Console.WriteLine("按任意键继续...");
-            Console.ReadKey();
         }
 
-        public static void ExecuteGitCommand(string workingDirectory, string gitCommand)
+        private void AddDefPath(List<string> directories, string configPath)
+        {
+            FolderBrowserDialog folderBrowser = new FolderBrowserDialog();
+            folderBrowser.Description = "请选择要处理的目录";
+            if (folderBrowser.ShowDialog() == DialogResult.OK)
+            {
+                Console.WriteLine("选择的目录: " + folderBrowser.SelectedPath);
+                directories.Add(folderBrowser.SelectedPath);
+
+                // 将选择的路径保存到配置文件
+                try
+                {
+                    File.WriteAllLines(configPath, directories);
+                    Console.WriteLine("路径已保存到配置文件");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"保存配置文件时出错: {ex.Message}");
+                }
+            }
+        }
+
+        public void ExecuteGitCommand(string workingDirectory, string gitCommand)
         {
             ProcessStartInfo processStartInfo = new ProcessStartInfo()
             {
