@@ -53,8 +53,9 @@ namespace gitPull
             // 处理所有目录
             if (directories.Count > 0)
             {
-                Parallel.ForEach(directories, directory => // 并行处理主目录
+                foreach (string directory in directories)
                 {
+
                     Console.WriteLine($"处理目录: {directory}----------");
                     Console.WriteLine("");
 
@@ -67,13 +68,14 @@ namespace gitPull
                     }
 
                     Console.WriteLine("-------------------------");
-                });
+
+                }
             }
             else
             {
                 Console.WriteLine("未选择有效目录");
             }
-        }
+            }
 
         private void CallPull(string subDirectory)
         {
@@ -98,6 +100,7 @@ namespace gitPull
             {
                 case ConsoleKey.A:
                     // 添加路径
+                    ReadConfig(directories, configPath);
                     AddDefPath(directories, configPath);
                     DefFunc();
                     break;
