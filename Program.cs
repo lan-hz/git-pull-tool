@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
+using System.Threading.Tasks; // 添加这个 using 语句
 
 namespace gitPull
 {
     internal class Program
     {
-        private const string def = "checkout .";
-        private const string chec = "checkout develop";
+
+        private const string SetDef = "checkout .";
+        private const string Checkout = "checkout develop";
         private const string pull = "pull";
         private const string configFileName = "config.txt";
         List<string> directories;
@@ -51,28 +53,36 @@ namespace gitPull
             // 处理所有目录
             if (directories.Count > 0)
             {
-                foreach (string directory in directories)
+                Parallel.ForEach(directories, directory => // 并行处理主目录
                 {
-                    Console.WriteLine($"处理目录: {directory}");
+                    Console.WriteLine($"处理目录: {directory}----------");
                     Console.WriteLine("");
 
                     // 获取子目录并执行Git命令
                     string[] subDirectories = Directory.GetDirectories(directory);
+
                     foreach (string subDirectory in subDirectories)
                     {
-                        Console.WriteLine(subDirectory);
-                        ExecuteGitCommand(subDirectory, def);
-                        ExecuteGitCommand(subDirectory, chec);
-                        ExecuteGitCommand(subDirectory, pull);
+                        CallPull(subDirectory);
                     }
 
-                    Console.WriteLine("");
-                }
+                    Console.WriteLine("-------------------------");
+                });
             }
             else
             {
                 Console.WriteLine("未选择有效目录");
             }
+        }
+
+        private void CallPull(string subDirectory)
+        {
+            Console.WriteLine($"------子目录: {subDirectory}----------");
+            ExecuteGitCommand(subDirectory, SetDef);
+            ExecuteGitCommand(subDirectory, Checkout);
+            ExecuteGitCommand(subDirectory, pull);
+            Console.WriteLine("-------------------------");
+            Console.WriteLine("");
         }
 
         void SelectFunc()
@@ -172,14 +182,15 @@ namespace gitPull
             {
                 StartInfo = processStartInfo
             };
+            Console.WriteLine(gitCommand);
             process.Start();
             process.WaitForExit();
             string end = process.StandardOutput.ReadToEnd();
-            Console.WriteLine($"结束日志：{end}");
             string err = process.StandardError.ReadToEnd();
+            process.Close();
+            Console.WriteLine($"结束日志：{end}");
             Console.WriteLine($"错误信息：{err}");
 
-            process.Close();
         }
     }
 }

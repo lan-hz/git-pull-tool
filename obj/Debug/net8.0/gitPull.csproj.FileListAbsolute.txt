@@ -1,0 +1,10 @@
+D:\Object\gitPull\obj\Debug\net8.0\gitPull.csproj.AssemblyReference.cache
+D:\Object\gitPull\obj\Debug\net8.0\gitPull.GeneratedMSBuildEditorConfig.editorconfig
+D:\Object\gitPull\obj\Debug\net8.0\gitPull.AssemblyInfoInputs.cache
+D:\Object\gitPull\obj\Debug\net8.0\gitPull.AssemblyInfo.cs
+D:\Object\gitPull\obj\Debug\net8.0\gitPull.csproj.CoreCompileInputs.cache
+D:\Object\gitPull\bin\Debug\gitPull.exe.config
+D:\Object\gitPull\bin\Debug\gitPull.exe
+D:\Object\gitPull\bin\Debug\gitPull.pdb
+D:\Object\gitPull\obj\Debug\net8.0\gitPull.exe
+D:\Object\gitPull\obj\Debug\net8.0\gitPull.pdb

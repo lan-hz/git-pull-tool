@@ -1,0 +1,14 @@
+d:\Object\gitPull\bin\Debug\net8.0-windows\gitPull.exe
+d:\Object\gitPull\bin\Debug\net8.0-windows\gitPull.deps.json
+d:\Object\gitPull\bin\Debug\net8.0-windows\gitPull.runtimeconfig.json
+d:\Object\gitPull\bin\Debug\net8.0-windows\gitPull.dll
+d:\Object\gitPull\bin\Debug\net8.0-windows\gitPull.pdb
+d:\Object\gitPull\obj\Debug\net8.0-windows\gitPull.GeneratedMSBuildEditorConfig.editorconfig
+d:\Object\gitPull\obj\Debug\net8.0-windows\gitPull.AssemblyInfoInputs.cache
+d:\Object\gitPull\obj\Debug\net8.0-windows\gitPull.AssemblyInfo.cs
+d:\Object\gitPull\obj\Debug\net8.0-windows\gitPull.csproj.CoreCompileInputs.cache
+d:\Object\gitPull\obj\Debug\net8.0-windows\gitPull.dll
+d:\Object\gitPull\obj\Debug\net8.0-windows\refint\gitPull.dll
+d:\Object\gitPull\obj\Debug\net8.0-windows\gitPull.pdb
+d:\Object\gitPull\obj\Debug\net8.0-windows\gitPull.genruntimeconfig.cache
+d:\Object\gitPull\obj\Debug\net8.0-windows\ref\gitPull.dll
