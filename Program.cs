@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
-using System.Threading.Tasks;
-using System.Linq; // 添加这个 using 语句
 
 namespace gitPull
 {
@@ -34,7 +32,7 @@ namespace gitPull
 
 
             SelectFunc();
-            Console.WriteLine("按任意键继续...");
+            Console.WriteLine("按任意键退出...");
             Console.ReadKey();
         }
 
@@ -99,7 +97,7 @@ namespace gitPull
         void SelectFunc()
         {
             Console.WriteLine("--------选择执行选项:------");
-            Console.WriteLine("{R键 执行读取配置文件，A键 执行添加路径，Enter 默认执行}");
+            Console.WriteLine("----R键 执行读取配置文件，A键 执行添加路径，Enter 默认执行----");
             ConsoleKeyInfo input = Console.ReadKey();
             Console.WriteLine(); // 换行
 
@@ -122,6 +120,7 @@ namespace gitPull
 
                 default:
                     Console.WriteLine("无效输入，执行默认操作");
+                    DefFunc();
                     break;
             }
         }
@@ -208,6 +207,7 @@ namespace gitPull
                     Console.WriteLine("检测到需要添加到全局安全目录，正在自动添加...");
                     AddToGlobalSafeDirectory(workingDirectory);
                     CallPull(workingDirectory);
+
                 }
             }
         }
