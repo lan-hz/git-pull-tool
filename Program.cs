@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
-using System.Threading.Tasks; // 添加这个 using 语句
+using System.Threading.Tasks;
+using System.Linq; // 添加这个 using 语句
 
 namespace gitPull
 {
@@ -14,7 +15,7 @@ namespace gitPull
         private const string Checkout = "checkout develop";
         private const string pull = "pull";
         private const string configFileName = "config.txt";
-        List<string> directories;
+        HashSet<string> directories;
         string configPath;
 
 
@@ -28,7 +29,7 @@ namespace gitPull
 
         private void Start()
         {
-            directories = new List<string>();
+            directories = new();
             configPath = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), configFileName);
 
 
@@ -48,11 +49,20 @@ namespace gitPull
             GitFuncc(directories);
         }
 
-        private void GitFuncc(List<string> directories)
+        private void GitFuncc(HashSet<string> directories)
         {
             // 处理所有目录
             if (directories.Count > 0)
             {
+                Console.WriteLine("");
+                int i = 0;
+                foreach (string dir in directories)
+                {
+                    Console.WriteLine($"目录{i + 1}: {dir}----------");
+                    i++;
+                }
+                Console.WriteLine("");
+
                 foreach (string directory in directories)
                 {
 
@@ -68,14 +78,13 @@ namespace gitPull
                     }
 
                     Console.WriteLine("-------------------------");
-
                 }
             }
             else
             {
                 Console.WriteLine("未选择有效目录");
             }
-            }
+        }
 
         private void CallPull(string subDirectory)
         {
@@ -117,7 +126,7 @@ namespace gitPull
             }
         }
 
-        private void ReadConfig(List<string> directories, string configPath)
+        private void ReadConfig(HashSet<string> directories, string configPath)
         {
 
             // 尝试从配置文件读取路径列表
@@ -147,7 +156,7 @@ namespace gitPull
             }
         }
 
-        private void AddDefPath(List<string> directories, string configPath)
+        private void AddDefPath(HashSet<string> directories, string configPath)
         {
             FolderBrowserDialog folderBrowser = new FolderBrowserDialog();
             folderBrowser.Description = "请选择要处理的目录";
@@ -181,19 +190,49 @@ namespace gitPull
                 CreateNoWindow = true,
                 UseShellExecute = false
             };
-            Process process = new Process()
+            using (Process process = new Process() { StartInfo = processStartInfo })
             {
-                StartInfo = processStartInfo
-            };
-            Console.WriteLine(gitCommand);
-            process.Start();
-            process.WaitForExit();
-            string end = process.StandardOutput.ReadToEnd();
-            string err = process.StandardError.ReadToEnd();
-            process.Close();
-            Console.WriteLine($"结束日志：{end}");
-            Console.WriteLine($"错误信息：{err}");
+                Console.WriteLine(gitCommand);
+                process.Start();
+                process.WaitForExit();
+                string end = process.StandardOutput.ReadToEnd();
+                string err = process.StandardError.ReadToEnd();
+                process.Close();
+                Console.WriteLine($"结束日志：{end}");
+                Console.WriteLine($"错误信息：{err}");
 
+                // 检查是否需要添加到全局安全目录
+                if (!string.IsNullOrEmpty(err) &&
+                    (err.Contains("safe.directory") || err.Contains("To add an exception for this directory, call") || err.Contains("add this repository to the global safe directory")))
+                {
+                    Console.WriteLine("检测到需要添加到全局安全目录，正在自动添加...");
+                    AddToGlobalSafeDirectory(workingDirectory);
+                    CallPull(workingDirectory);
+                }
+            }
+        }
+
+        private void AddToGlobalSafeDirectory(string repoPath)
+        {
+            ProcessStartInfo psi = new ProcessStartInfo()
+            {
+                FileName = "git.exe",
+                Arguments = $"config --global --add safe.directory \"{repoPath}\"",
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                CreateNoWindow = true,
+                UseShellExecute = false
+            };
+            using (Process process = new Process() { StartInfo = psi })
+            {
+                process.Start();
+                process.WaitForExit();
+                string output = process.StandardOutput.ReadToEnd();
+                string error = process.StandardError.ReadToEnd();
+                Console.WriteLine($"安全目录添加结果：{output}");
+                if (!string.IsNullOrEmpty(error))
+                    Console.WriteLine($"安全目录添加错误：{error}");
+            }
         }
     }
 }

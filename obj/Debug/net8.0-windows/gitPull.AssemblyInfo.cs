@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("gitPull")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13ff03b84eef72d9d1b95c8fb6ca717006b5ed40")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26c59a33cc628488f5453e86897da206cc96559d")]
 [assembly: System.Reflection.AssemblyProductAttribute("gitPull")]
 [assembly: System.Reflection.AssemblyTitleAttribute("gitPull")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
