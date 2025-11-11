@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -214,6 +214,7 @@ namespace gitPull
 
         private void AddToGlobalSafeDirectory(string repoPath)
         {
+            repoPath = repoPath.Replace('/', '\\');
             ProcessStartInfo psi = new ProcessStartInfo()
             {
                 FileName = "git.exe",
