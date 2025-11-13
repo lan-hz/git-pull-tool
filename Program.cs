@@ -99,12 +99,9 @@ namespace gitPull
 
         private void CallPull(string subDirectory)
         {
-            Console.WriteLine($"------子目录: {subDirectory}----------");
             ExecuteGitCommand(subDirectory, SetDef);
             ExecuteGitCommand(subDirectory, Checkout);
             ExecuteGitCommand(subDirectory, pull);
-            Console.WriteLine("-------------------------");
-            Console.WriteLine("");
         }
 
         void SelectFunc()
@@ -204,7 +201,7 @@ namespace gitPull
             };
             using (Process process = new Process() { StartInfo = processStartInfo })
             {
-                Console.WriteLine(gitCommand);
+                Console.WriteLine(gitCommand + " 目录： " + workingDirectory);
                 process.Start();
                 process.WaitForExit();
                 string end = process.StandardOutput.ReadToEnd();
