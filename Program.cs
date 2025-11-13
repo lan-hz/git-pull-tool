@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace gitPull
@@ -12,6 +13,7 @@ namespace gitPull
         private const string SetDef = "checkout .";
         private const string Checkout = "checkout develop";
         private const string pull = "pull";
+        private const string clean = "clean -fdx";
         private const string configFileName = "config.txt";
         HashSet<string> directories;
         string configPath;
@@ -47,6 +49,7 @@ namespace gitPull
             GitFuncc(directories);
         }
 
+        // ... existing code ...
         private void GitFuncc(HashSet<string> directories)
         {
             // 处理所有目录
@@ -61,28 +64,38 @@ namespace gitPull
                 }
                 Console.WriteLine("");
 
-                foreach (string directory in directories)
+                // 并行处理目录
+                Parallel.ForEach(directories, directory =>
                 {
-
                     Console.WriteLine($"处理目录: {directory}----------");
                     Console.WriteLine("");
 
-                    // 获取子目录并执行Git命令
+                    // 获取子目录并并行执行Git命令
                     string[] subDirectories = Directory.GetDirectories(directory);
 
-                    foreach (string subDirectory in subDirectories)
+                    Parallel.ForEach(subDirectories, subDirectory =>
                     {
-                        CallPull(subDirectory);
-                    }
-
-                    Console.WriteLine("-------------------------");
-                }
+                        lock (Console.Out) // 确保控制台输出不会混乱
+                        {
+                            Console.WriteLine($"------子目录: {subDirectory}----------");
+                        }
+                        ExecuteGitCommand(subDirectory, SetDef);
+                        ExecuteGitCommand(subDirectory, clean);
+                        ExecuteGitCommand(subDirectory, pull);
+                        lock (Console.Out)
+                        {
+                            Console.WriteLine("-------------------------");
+                            Console.WriteLine("");
+                        }
+                    });
+                });
             }
             else
             {
                 Console.WriteLine("未选择有效目录");
             }
         }
+        // ... existing code ...
 
         private void CallPull(string subDirectory)
         {
@@ -214,7 +227,7 @@ namespace gitPull
 
         private void AddToGlobalSafeDirectory(string repoPath)
         {
-            repoPath = repoPath.Replace('/', '\\');
+            repoPath = repoPath.Replace('\\', '/');
             ProcessStartInfo psi = new ProcessStartInfo()
             {
                 FileName = "git.exe",
