@@ -15,6 +15,7 @@ namespace gitPull
         private const string pull = "pull";
         private const string clean = "clean -fdx";
         private const string configFileName = "config.txt";
+        bool IsFdx = false;
         HashSet<string> directories;
         string configPath;
 
@@ -80,7 +81,8 @@ namespace gitPull
                             Console.WriteLine($"------子目录: {subDirectory}----------");
                         }
                         ExecuteGitCommand(subDirectory, SetDef);
-                        ExecuteGitCommand(subDirectory, clean);
+                        if (IsFdx)
+                            ExecuteGitCommand(subDirectory, clean);
                         ExecuteGitCommand(subDirectory, pull);
                         lock (Console.Out)
                         {
@@ -107,7 +109,7 @@ namespace gitPull
         void SelectFunc()
         {
             Console.WriteLine("--------选择执行选项:------");
-            Console.WriteLine("----R键 执行读取配置文件，A键 执行添加路径，Enter 默认执行----");
+            Console.WriteLine("----R键 执行读取配置文件，A键 执行添加路径，F键执行FDX,Enter 默认执行----");
             ConsoleKeyInfo input = Console.ReadKey();
             Console.WriteLine(); // 换行
 
@@ -119,6 +121,11 @@ namespace gitPull
                     // 添加路径
                     ReadConfig(directories, configPath);
                     AddDefPath(directories, configPath);
+                    DefFunc();
+                    break;
+                case ConsoleKey.F:
+                    IsFdx = true;
+                    Console.WriteLine("执行FDX模式");
                     DefFunc();
                     break;
                 case ConsoleKey.R:

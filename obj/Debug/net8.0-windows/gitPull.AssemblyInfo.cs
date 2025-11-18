@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("gitPull")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+242db3c24bd91e717caf71e340aea194824231a3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26ed21ca2dec06f394a903d9a4c99b0a6be187f9")]
 [assembly: System.Reflection.AssemblyProductAttribute("gitPull")]
 [assembly: System.Reflection.AssemblyTitleAttribute("gitPull")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
