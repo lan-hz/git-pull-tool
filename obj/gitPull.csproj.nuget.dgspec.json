@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Object\\gitPull\\gitPull.csproj": {}
+    "d:\\Object\\gitPull\\gitPull.csproj": {}
   },
   "projects": {
-    "D:\\Object\\gitPull\\gitPull.csproj": {
+    "d:\\Object\\gitPull\\gitPull.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Object\\gitPull\\gitPull.csproj",
+        "projectUniqueName": "d:\\Object\\gitPull\\gitPull.csproj",
         "projectName": "gitPull",
-        "projectPath": "D:\\Object\\gitPull\\gitPull.csproj",
+        "projectPath": "d:\\Object\\gitPull\\gitPull.csproj",
         "packagesPath": "C:\\Users\\lAn\\.nuget\\packages\\",
-        "outputPath": "D:\\Object\\gitPull\\obj\\",
+        "outputPath": "d:\\Object\\gitPull\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\lAn\\AppData\\Roaming\\NuGet\\NuGet.Config",

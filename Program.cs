@@ -83,6 +83,7 @@ namespace gitPull
                         ExecuteGitCommand(subDirectory, SetDef);
                         if (IsFdx)
                             ExecuteGitCommand(subDirectory, clean);
+                        ExecuteGitCommand(subDirectory, Checkout);
                         ExecuteGitCommand(subDirectory, pull);
                         lock (Console.Out)
                         {
@@ -102,6 +103,7 @@ namespace gitPull
         private void CallPull(string subDirectory)
         {
             ExecuteGitCommand(subDirectory, SetDef);
+            ExecuteGitCommand(subDirectory, clean);
             ExecuteGitCommand(subDirectory, Checkout);
             ExecuteGitCommand(subDirectory, pull);
         }
@@ -213,9 +215,9 @@ namespace gitPull
                 process.WaitForExit();
                 string end = process.StandardOutput.ReadToEnd();
                 string err = process.StandardError.ReadToEnd();
-                process.Close();
                 Console.WriteLine($"结束日志：{end}");
                 Console.WriteLine($"错误信息：{err}");
+                process.Close();
 
                 // 检查是否需要添加到全局安全目录
                 if (!string.IsNullOrEmpty(err) &&
@@ -247,6 +249,7 @@ namespace gitPull
                 process.WaitForExit();
                 string output = process.StandardOutput.ReadToEnd();
                 string error = process.StandardError.ReadToEnd();
+                process.Close();
                 Console.WriteLine($"安全目录添加结果：{output}");
                 if (!string.IsNullOrEmpty(error))
                     Console.WriteLine($"安全目录添加错误：{error}");
