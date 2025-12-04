@@ -111,7 +111,7 @@ namespace gitPull
         void SelectFunc()
         {
             Console.WriteLine("--------选择执行选项:------");
-            Console.WriteLine("----A键 执行添加路径，F键执行FDX,Enter 默认执行----");
+            Console.WriteLine("----A键 执行添加路径，F键执行FDX,Enter 默认执行---- Q 退出---------");
             ConsoleKeyInfo input = Console.ReadKey();
             Console.WriteLine(); // 换行
 
@@ -135,8 +135,6 @@ namespace gitPull
                     break;
 
                 default:
-                    Console.WriteLine("无效输入，执行默认操作");
-                    DefFunc();
                     break;
             }
         }
