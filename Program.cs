@@ -111,11 +111,9 @@ namespace gitPull
         void SelectFunc()
         {
             Console.WriteLine("--------选择执行选项:------");
-            Console.WriteLine("----R键 执行读取配置文件，A键 执行添加路径，F键执行FDX,Enter 默认执行----");
+            Console.WriteLine("----A键 执行添加路径，F键执行FDX,Enter 默认执行----");
             ConsoleKeyInfo input = Console.ReadKey();
             Console.WriteLine(); // 换行
-
-
 
             switch (input.Key)
             {
@@ -123,14 +121,13 @@ namespace gitPull
                     // 添加路径
                     ReadConfig(directories, configPath);
                     AddDefPath(directories, configPath);
-                    DefFunc();
+                    SelectFunc();
                     break;
                 case ConsoleKey.F:
                     IsFdx = true;
                     Console.WriteLine("执行FDX模式");
                     DefFunc();
                     break;
-                case ConsoleKey.R:
                 case ConsoleKey.Enter:
                     // 默认执行，不进行任何特殊操作
                     Console.WriteLine("执行默认操作");
